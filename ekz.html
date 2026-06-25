@@ -2,16 +2,43 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Posts</title>
 </head>
 <body>
     <ul class="posts">
         <li class="post">Пост 1</li>
         <li class="post">Пост 2</li>
     </ul>
+
+    <script>
+        const postsList = document.querySelector('.posts');
+        const url = 'https://jsonplaceholder.typicode.com/posts';
+
+        async function loadPosts() {
+            try {
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    throw new Error('Не удалось получить данные');
+                }
+
+                const posts = await response.json();
+
+                postsList.innerHTML = '';
+
+                posts.forEach(post => {
+                    const li = document.createElement('li');
+                    li.textContent = post.title;
+                    postsList.appendChild(li);
+                });
+
+            } catch (error) {
+                postsList.innerHTML = '<li>Произошла ошибка при загрузке постов</li>';
+                console.error(error);
+            }
+        }
+
+        loadPosts();
+    </script>
 </body>
-<script>
-    // Твой код
-    // url https://jsonplaceholder.typicode.com/posts
-</script>
 </html>
